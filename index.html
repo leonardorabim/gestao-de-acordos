@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão de Acordos Trabalhistas v4.2</title>
+    <title>Gestão de Acordos Trabalhistas v4.1</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -178,90 +178,9 @@
     </div>
 
     <!-- Modals (Acordo, Pagamento, Repasse) -->
-    <div id="modal-acordo" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-20">
-        <div class="bg-white rounded-lg p-8 w-full max-w-4xl max-h-screen overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-6">Novo Acordo</h2>
-            <form id="form-acordo" novalidate>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div><label for="cliente-nome" class="block text-sm font-medium text-gray-700">Nome do Cliente</label><input type="text" id="cliente-nome" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                    <div><label for="processo-caso" class="block text-sm font-medium text-gray-700">Nº do Processo/Caso</label><input type="text" id="processo-caso" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                    <div><label for="valor-total" class="block text-sm font-medium text-gray-700">Valor Total do Acordo</label><input type="number" id="valor-total" step="0.01" min="0.01" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                    <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Honorários</label>
-                        <div class="flex gap-4">
-                            <label class="radio-label flex-1"><input type="radio" name="tipo-honorarios" value="percentual" class="sr-only" checked><div class="p-4 border-2 border-gray-300 rounded-lg cursor-pointer"><h3 class="font-semibold text-gray-800">Percentual (%)</h3><p class="text-sm text-gray-500">Calcular com base em uma porcentagem.</p></div></label>
-                            <label class="radio-label flex-1"><input type="radio" name="tipo-honorarios" value="fixo" class="sr-only"><div class="p-4 border-2 border-gray-300 rounded-lg cursor-pointer"><h3 class="font-semibold text-gray-800">Valor Fixo (R$)</h3><p class="text-sm text-gray-500">Inserir um valor monetário fixo.</p></div></label>
-                        </div>
-                    </div>
-                    <div id="container-honorarios-percentual"><label for="valor-honorarios-percentual" class="block text-sm font-medium text-gray-700">Percentual de Honorários (%)</label><input type="number" id="valor-honorarios-percentual" step="0.1" min="0" max="100" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" value="30"></div>
-                    <div id="container-honorarios-fixo" class="hidden"><label for="valor-honorarios-fixo" class="block text-sm font-medium text-gray-700">Valor Fixo dos Honorários (R$)</label><input type="number" id="valor-honorarios-fixo" step="0.01" min="0" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                    <div><label for="valor-honorarios-calculado" class="block text-sm font-medium text-gray-700">Valor Total dos Honorários (Calculado)</label><input type="text" id="valor-honorarios-calculado" readonly class="mt-1 block w-full border-gray-300 rounded-md shadow-sm bg-gray-100"></div>
-                </div>
-                <div class="mt-8 pt-6 border-t">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Editor de Parcelas</h3>
-                    <div class="flex items-end gap-4 mb-4 p-4 bg-gray-50 rounded-lg">
-                        <div><label for="gerar-num-parcelas" class="block text-sm font-medium text-gray-700">Nº de Parcelas</label><input type="number" id="gerar-num-parcelas" min="1" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" value="1"></div>
-                        <div><label for="gerar-data-inicio" class="block text-sm font-medium text-gray-700">Data da 1ª Parcela</label><input type="date" id="gerar-data-inicio" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                        <button type="button" id="btn-gerar-parcelas" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700">Gerar/Resetar Parcelas</button>
-                    </div>
-                    <div id="parcelas-editor-container" class="space-y-2"></div>
-                    <div id="parcelas-soma-feedback" class="mt-4 p-3 rounded-lg font-semibold text-right"></div>
-                </div>
-                <div class="flex justify-end mt-8 pt-6 border-t space-x-4">
-                    <button type="button" id="btn-cancel-acordo" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300">Cancelar</button>
-                    <button type="submit" id="btn-save-acordo" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2">
-                        <span class="btn-text">Salvar Acordo</span>
-                        <div class="btn-spinner hidden"></div>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-    <div id="modal-pagamento" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-30">
-        <div class="bg-white rounded-lg p-8 w-full max-w-lg">
-            <h2 class="text-2xl font-bold mb-6">Registar Pagamento</h2>
-            <form id="form-pagamento" novalidate>
-                <input type="hidden" id="pagamento-acordo-id">
-                <div><label for="pagamento-valor" class="block text-sm font-medium text-gray-700">Valor Total Recebido</label><input type="number" id="pagamento-valor" step="0.01" min="0.01" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                <div class="mt-4"><label for="pagamento-data" class="block text-sm font-medium text-gray-700">Data do Pagamento</label><input type="date" id="pagamento-data" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                <div id="pagamento-distribuicao" class="mt-6 pt-4 border-t hidden">
-                    <h3 class="text-md font-semibold text-gray-800 mb-2">Distribuição do Valor</h3>
-                    <div class="space-y-3 p-4 bg-gray-50 rounded-lg">
-                        <div><label for="pagamento-honorarios-destinados" class="block text-sm font-medium text-green-700">Valor para Honorários</label><input type="number" id="pagamento-honorarios-destinados" step="0.01" min="0" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"><p id="honorarios-devidos-info" class="text-xs text-gray-500 mt-1"></p></div>
-                        <div><label for="pagamento-cliente-destinado" class="block text-sm font-medium text-blue-700">Valor para o Cliente</label><input type="text" id="pagamento-cliente-destinado" readonly class="mt-1 block w-full border-gray-300 rounded-md shadow-sm bg-gray-100"></div>
-                    </div>
-                </div>
-                <div class="mt-6"><label for="pagamento-forma" class="block text-sm font-medium text-gray-700">Forma de Pagamento</label><select id="pagamento-forma" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"><option>PIX</option><option>Boleto</option><option>Transferência</option><option>Outro</option></select></div>
-                <div class="mt-4"><label for="obs-pagamento" class="block text-sm font-medium text-gray-700">Observações</p><textarea id="obs-pagamento" rows="2" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></textarea></div>
-                <div class="flex justify-end mt-6 space-x-4">
-                    <button type="button" id="btn-cancel-pagamento" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300">Cancelar</button>
-                    <button type="submit" class="bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 flex items-center justify-center gap-2">
-                        <span class="btn-text">Registar</span>
-                        <div class="btn-spinner hidden"></div>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-    <div id="modal-repasse" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-30">
-        <div class="bg-white rounded-lg p-8 w-full max-w-lg">
-            <h2 class="text-2xl font-bold mb-2">Registar Repasse para Cliente</h2>
-            <p id="repasse-info-cliente" class="text-gray-600 mb-6"></p>
-            <form id="form-repasse" novalidate>
-                <input type="hidden" id="repasse-acordo-id">
-                <div><label for="repasse-valor" class="block text-sm font-medium text-gray-700">Valor Repassado</label><input type="number" id="repasse-valor" step="0.01" min="0.01" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                <div class="mt-4"><label for="repasse-data" class="block text-sm font-medium text-gray-700">Data do Repasse</label><input type="date" id="repasse-data" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></div>
-                <div class="mt-4"><label for="obs-repasse" class="block text-sm font-medium text-gray-700">Observações (ex: comprovativo)</p><textarea id="obs-repasse" rows="2" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"></textarea></div>
-                <div class="flex justify-end mt-6 space-x-4">
-                    <button type="button" id="btn-cancel-repasse" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300">Cancelar</button>
-                    <button type="submit" class="bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-purple-700 flex items-center justify-center gap-2">
-                        <span class="btn-text">Registar</span>
-                        <div class="btn-spinner hidden"></div>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <div id="modal-acordo" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-20">...</div>
+    <div id="modal-pagamento" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-30">...</div>
+    <div id="modal-repasse" class="modal fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-30">...</div>
 
     <!-- Container para Notificações -->
     <div id="notification-container"></div>
@@ -305,9 +224,6 @@
                 forms: {
                     login: document.getElementById('form-login'),
                     register: document.getElementById('form-register'),
-                    acordo: document.getElementById('form-acordo'),
-                    pagamento: document.getElementById('form-pagamento'),
-                    repasse: document.getElementById('form-repasse'),
                 }
             },
 
